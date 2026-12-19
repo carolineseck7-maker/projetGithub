@@ -1,10 +1,15 @@
-@extends('layouts.app')
+@extends('layouts.boutique')
 
 @section('title', 'Nos produits')
 
 @section('contenu')
-    <h1>Nos produits</h1>
-    <p class="sous-titre">Choisissez un produit pour voir sa fiche détaillée.</p>
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+        <div>
+            <h1>Nos produits</h1>
+            <p class="sous-titre">Choisissez un produit pour voir sa fiche détaillée.</p>
+        </div>
+        <a class="bouton" href="{{ route('products.export') }}">Télécharger la liste en Excel</a>
+    </div>
 
     @if ($products->isEmpty())
         <p>Aucun produit pour le moment.

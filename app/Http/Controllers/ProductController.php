@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ProductsExport;
 use App\Imports\ProductsImport;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -30,6 +31,12 @@ class ProductController extends Controller
             ->get();
 
         return view('products.show', compact('product', 'similaires'));
+    }
+
+    // Téléchargement de la liste des produits au format Excel
+    public function export()
+    {
+        return Excel::download(new ProductsExport, 'produits.xlsx');
     }
 
     // Formulaire d'import
