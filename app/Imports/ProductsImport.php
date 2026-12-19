@@ -25,7 +25,7 @@ class ProductsImport implements ToModel, WithHeadingRow, WithValidation
             [
                 'description'  => $row['description'] ?? null,
                 'photo'        => $row['photo'] ?? null,
-                'categorie_id' => $category->id,
+                'category_id' => $category->id,
             ]
         );
 

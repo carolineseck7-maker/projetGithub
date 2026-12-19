@@ -23,7 +23,7 @@ class ProductController extends Controller
     {
         $product->load('categorie');
 
-        $similaires = Product::where('categorie_id', $product->categorie_id)
+        $similaires = Product::where('category_id', $product->category_id)
             ->whereKeyNot($product->id)
             ->latest()
             ->take(3)

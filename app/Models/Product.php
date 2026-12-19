@@ -8,11 +8,11 @@ use Illuminate\Support\Str;
 
 class Product extends Model
 {
-    protected $fillable = ['nom', 'description', 'photo', 'categorie_id'];
+    protected $fillable = ['nom', 'description', 'photo', 'category_id'];
 
     public function categorie(): BelongsTo
     {
-        return $this->belongsTo(Category::class, 'categorie_id');
+        return $this->belongsTo(Category::class, 'category_id');
     }
 
     /**
